@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDYAI — Jouw AI-schoolassistent</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#17233b;--line:#263550;--text:#eef3ff;--muted:#9aabc7;--blue:#6c8cff;--cyan:#62d8d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1a2c54 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh;max-width:1500px;margin:auto}.side{border-right:1px solid var(--line);padding:26px 18px;background:#0b1325c9}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:850;letter-spacing:-.7px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),#7d5cff);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #617cff55}
+.tag{color:var(--muted);font-size:12px;margin:5px 0 34px 50px}.new{width:100%;border:1px solid #405582;background:#18294b;color:white;padding:12px;border-radius:12px;text-align:left;font-weight:700;cursor:pointer}
+.side h4{font-size:11px;letter-spacing:1.5px;color:#7184a5;margin:30px 8px 10px}.quick{display:block;width:100%;border:0;background:transparent;color:#b8c5dc;text-align:left;padding:10px 9px;border-radius:9px;cursor:pointer}.quick:hover{background:#17233b;color:white}
+.note{position:absolute;bottom:22px;width:220px;color:#7284a3;font-size:12px}
+main{display:flex;flex-direction:column;min-width:0;min-height:100vh}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.top span{color:var(--muted);font-size:13px}.pill{border:1px solid #315078;color:#9eb8ff;border-radius:30px;padding:6px 11px;font-size:12px}
+.content{width:min(900px,100%);margin:0 auto;padding:42px 28px 20px;flex:1}.hero{text-align:center;margin:20px auto 34px}.orb{width:58px;height:58px;border-radius:19px;margin:auto auto 17px;display:grid;place-items:center;background:linear-gradient(140deg,#718cff,#5d51d9);font-size:25px;box-shadow:0 12px 35px #566dff55}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.6px}.gradient{background:linear-gradient(90deg,#9bb4ff,#70e2d4);background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 25px}.card{background:#111c31bd;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;cursor:pointer;color:var(--text);transition:.18s}.card:hover{border-color:#718cff;transform:translateY(-2px);background:#192844}.card .ico{font-size:20px}.card b{display:block;margin:7px 0 3px}.card small{color:var(--muted);font-size:12px}
+.chat{display:flex;flex-direction:column;gap:15px;padding-bottom:20px}.msg{display:flex;gap:11px;align-items:flex-start}.avatar{flex:0 0 31px;height:31px;border-radius:10px;background:#263a62;display:grid;place-items:center;font-size:13px;font-weight:800}.msg.user .avatar{background:#3654b8}.bubble{max-width:calc(100% - 44px);white-space:pre-wrap;background:#131f35;border:1px solid #243653;padding:12px 15px;border-radius:4px 14px 14px 14px;color:#e5edff}.msg.user{flex-direction:row-reverse}.msg.user .bubble{background:#243d78;border-color:#3b5da7;border-radius:14px 4px 14px 14px}
+.composer{position:sticky;bottom:0;padding:16px 28px 24px;background:linear-gradient(transparent,var(--bg) 20%)}.inputbox{max-width:850px;margin:auto;border:1px solid #354969;background:#121e33;border-radius:17px;padding:9px;display:flex;align-items:flex-end;gap:9px;box-shadow:0 12px 40px #0005}.inputbox textarea{flex:1;resize:none;max-height:160px;min-height:42px;border:0;outline:0;background:transparent;color:white;font:inherit;padding:10px}.inputbox textarea::placeholder{color:#7f91ae}.send{border:0;border-radius:12px;background:linear-gradient(135deg,#718cff,#5b5cda);color:white;width:43px;height:43px;font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}.disclaimer{text-align:center;color:#7183a0;font-size:11px;margin-top:9px}.typing{color:#9aabc7;font-size:13px;padding:5px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.top{padding:0 18px}.content{padding:28px 16px 12px}.cards{grid-template-columns:1fr}.card{display:flex;align-items:center;gap:12px}.card b{margin:0}.card small{display:block}.composer{padding:12px 14px 18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand"><div class="logo">S</div>STUDYAI</div>
+  <div class="tag">JOUW AI-SCHOOLASSISTENT</div>
+  <button class="new" id="newChat">＋ &nbsp; Nieuwe chat</button>
+  <h4>SNEL STARTEN</h4>
+  <button class="quick" data-prompt="Leg deze leerstof eenvoudig uit: ">✦ &nbsp; Leerstof uitleggen</button>
+  <button class="quick" data-prompt="Maak een korte samenvatting van: ">▤ &nbsp; Samenvatting maken</button>
+  <button class="quick" data-prompt="Maak een oefentoets over: ">✓ &nbsp; Oefentoets maken</button>
+  <button class="quick" data-prompt="Overhoor mij over: ">◉ &nbsp; Mij overhoren</button>
+  <div class="note">Gemaakt om slimmer te leren.<br>Niet om het leren over te slaan. ✨</div>
+</aside>
+<main>
+  <header class="top"><b>Mijn leeromgeving</b><span class="pill">✦ AI-assistent</span></header>
+  <section class="content">
+    <div class="hero" id="hero">
+      <div class="orb">✦</div>
+      <h1>Hey! Klaar om te <span class="gradient">leren?</span></h1>
+      <p>Vraag maar raak. Ik help je stap voor stap.</p>
+    </div>
+    <div class="cards" id="cards">
+      <button class="card" data-prompt="Leg fotosynthese eenvoudig uit met een voorbeeld."><span class="ico">🧠</span><span><b>Leg iets uit</b><small>Maak moeilijke leerstof makkelijk</small></span></button>
+      <button class="card" data-prompt="Maak een samenvatting over de Franse Revolutie."><span class="ico">📚</span><span><b>Maak een samenvatting</b><small>De belangrijkste punten op een rij</small></span></button>
+      <button class="card" data-prompt="Maak een oefentoets over de voortplanting bij de mens, zonder meerkeuzevragen."><span class="ico">✍️</span><span><b>Oefen voor je toets</b><small>Test wat je al kent</small></span></button>
+    </div>
+    <div class="chat" id="chat"></div>
+  </section>
+  <div class="composer">
+    <form class="inputbox" id="form"><textarea id="prompt" rows="1" placeholder="Stel je vraag aan STUDYAI..." required></textarea><button class="send" id="send" aria-label="Versturen">➤</button></form>
+    <div class="disclaimer">STUDYAI kan fouten maken. Controleer belangrijke informatie met je cursus.</div>
+  </div>
+</main>
+</div>
+<script>
+const chatEl=document.getElementById('chat'), input=document.getElementById('prompt'), send=document.getElementById('send');
+let messages=[];
+function addMessage(role,text){const row=document.createElement('div');row.className='msg '+(role==='user'?'user':'');const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'J':'S';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.append(av,bubble);chatEl.append(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});return bubble}
+function startPrompt(text){input.value=text;input.focus();input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'}
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>startPrompt(b.dataset.prompt)));
+document.getElementById('newChat').addEventListener('click',()=>{messages=[];chatEl.innerHTML='';document.getElementById('hero').style.display='block';document.getElementById('cards').style.display='grid';startPrompt('')});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,150)+'px'});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('form').requestSubmit()}});
+document.getElementById('form').addEventListener('submit',async e=>{
+ e.preventDefault();const text=input.value.trim();if(!text||send.disabled)return;
+ document.getElementById('hero').style.display='none';document.getElementById('cards').style.display='none';
+ messages.push({role:'user',content:text});addMessage('user',text);input.value='';input.style.height='auto';send.disabled=true;
+ const waiting=addMessage('assistant','STUDYAI denkt na...');
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Er ging iets mis.');
+  waiting.textContent=data.answer;messages.push({role:'assistant',content:data.answer});
+ }catch(err){waiting.textContent='⚠️ '+err.message;}
+ finally{send.disabled=false;input.focus()}
+});
+</script>
+</body></html>
